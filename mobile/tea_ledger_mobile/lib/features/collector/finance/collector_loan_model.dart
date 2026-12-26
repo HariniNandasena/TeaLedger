@@ -86,16 +86,21 @@ class CollectorLoan {
     );
   }
 
+  // The API sends LoanStatus as a number (1, 2, 3) because LoanDto has no
+  // string converter. Names are accepted too, in case that changes.
   static String _parseStatus(dynamic value) {
     final status = value.toString().toLowerCase();
 
     switch (status) {
+      case '1':
       case 'active':
         return 'Active';
 
+      case '2':
       case 'closed':
         return 'Closed';
 
+      case '3':
       case 'cancelled':
       case 'canceled':
         return 'Cancelled';
