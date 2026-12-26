@@ -38,6 +38,18 @@ class ApiEndpoints {
   // Collector profile.
   static const String collectorProfile = '/api/collector/profile';
 
+  // Collector loans and advances.
+  static const String collectorLoans = '/api/loans/collector';
+
+  static String collectorLoanDetail(String loanId) =>
+      '/api/loans/collector/$loanId';
+
+  static String createFarmerLoan(String farmerId) =>
+      '/api/loans/farmers/$farmerId';
+
+  static String recordLoanRepayment(String loanId) =>
+      '/api/loans/$loanId/repayments';
+
   // Farmer digital passbook.
   static const String farmerPassbook = '/api/farmers/me/passbook';
 
