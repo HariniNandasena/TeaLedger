@@ -32,6 +32,7 @@ import '../features/authentication/presentation/change_password_success_screen.d
 import '../features/farmer/settlements/farmer_settlements_screen.dart';
 import '../features/collector/collections/record_collection_screen.dart';
 import '../features/collector/sync/sync_status_screen.dart';
+import '../features/collector/finance/collector_finance_screen.dart';
 
 import '../features/collector/collection_requests/collection_request_model.dart';
 
@@ -312,8 +313,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/collector/finance',
-                builder: (context, state) =>
-                    const DashboardSectionPlaceholder(title: 'Finance'),
+                builder: (context, state) => const CollectorFinanceScreen(),
               ),
             ],
           ),
