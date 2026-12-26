@@ -134,6 +134,8 @@ class CollectorLoanRepayment {
   final String? reference;
   final String? notes;
 
+  // The backend has two methods: Cash and TeaProceeds (withheld from a
+  // monthly settlement).
   String get paymentMethodLabel {
     final method = paymentMethod.toLowerCase();
 
@@ -141,12 +143,8 @@ class CollectorLoanRepayment {
       return 'Paid directly';
     }
 
-    if (method.contains('settlement')) {
+    if (method == 'teaproceeds') {
       return 'Deducted at settlement';
-    }
-
-    if (method == 'banktransfer') {
-      return 'Bank transfer';
     }
 
     return paymentMethod;
