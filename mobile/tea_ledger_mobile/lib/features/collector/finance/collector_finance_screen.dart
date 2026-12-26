@@ -34,6 +34,9 @@ class _CollectorFinanceScreenState
     });
   }
 
+  String _installments(int count) =>
+      count == 1 ? '1 installment' : '$count installments';
+
   Future<void> _openAddLoan() async {
     if (_openingForm) return;
 
@@ -399,7 +402,7 @@ class _CollectorFinanceScreenState
           ),
 
           FinanceValueRow(
-            label: 'Repaid (${loan.repayments.length} installments)',
+            label: 'Repaid (${_installments(loan.repayments.length)})',
 
             value: financeMoney(loan.totalRepaid),
 
@@ -440,7 +443,7 @@ class _CollectorFinanceScreenState
           FinanceValueRow(
             label: 'Repayments recorded',
 
-            value: '${loan.repayments.length} installments',
+            value: _installments(loan.repayments.length),
           ),
 
           const SizedBox(height: 12),
