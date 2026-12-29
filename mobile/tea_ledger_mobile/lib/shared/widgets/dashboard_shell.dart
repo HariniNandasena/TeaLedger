@@ -282,7 +282,12 @@ class CollectorShellScaffold extends ConsumerWidget {
         child: Column(
           children: [
             if (isRecordCollection)
-              _buildRecordCollectionHeader(context, fullName)
+              _buildPageHeader(
+                context,
+                fullName,
+                title: 'Record Collection',
+                fallbackRoute: '/collector',
+              )
             else
               DashboardHeader(
                 roleLabel: 'COLLECTOR PORTAL',
@@ -331,7 +336,12 @@ class CollectorShellScaffold extends ConsumerWidget {
     );
   }
 
-  Widget _buildRecordCollectionHeader(BuildContext context, String fullName) {
+  Widget _buildPageHeader(
+    BuildContext context,
+    String fullName, {
+    required String title,
+    required String fallbackRoute,
+  }) {
     return Container(
       height: 60,
 
@@ -352,7 +362,7 @@ class CollectorShellScaffold extends ConsumerWidget {
               if (context.canPop()) {
                 context.pop();
               } else {
-                context.go('/collector');
+                context.go(fallbackRoute);
               }
             },
 
@@ -365,7 +375,7 @@ class CollectorShellScaffold extends ConsumerWidget {
 
           Expanded(
             child: Text(
-              AppStrings.of(context, 'Record Collection'),
+              AppStrings.of(context, title),
 
               style: const TextStyle(
                 color: navy,
