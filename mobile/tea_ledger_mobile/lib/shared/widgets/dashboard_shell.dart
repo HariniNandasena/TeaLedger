@@ -243,6 +243,9 @@ class CollectorShellScaffold extends ConsumerWidget {
   final bool isRecordCollection;
   final bool isMonthlyTeaPrice;
 
+  // Position of the Settlement tab in CollectorDashboardScreen.navItems.
+  static const _settlementIndex = 3;
+
   static const navy = Color(0xFF193358);
 
   void _showComingSoon(BuildContext context, String feature) {
@@ -274,6 +277,12 @@ class CollectorShellScaffold extends ConsumerWidget {
     final auth = ref.watch(authControllerProvider);
 
     final fullName = auth.user?.fullName ?? 'Collector';
+
+    // Monthly Tea Price belongs to Settlement, even when it is opened from
+    // the Today dashboard.
+    final selectedIndex = isMonthlyTeaPrice
+        ? _settlementIndex
+        : navigationShell.currentIndex;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
@@ -325,7 +334,7 @@ class CollectorShellScaffold extends ConsumerWidget {
       bottomNavigationBar: DashboardBottomNav(
         items: CollectorDashboardScreen.navItems,
 
-        selectedIndex: navigationShell.currentIndex,
+        selectedIndex: selectedIndex,
 
         activeColor: navy,
 
@@ -335,10 +344,19 @@ class CollectorShellScaffold extends ConsumerWidget {
 
         itemRadius: 12,
 
-        onTap: (index) {
+        onTap: (index) async {
+          if (selectedIndex != navigationShell.currentIndex) {
+            // Close the pushed page first so the origin tab does not keep it.
+            context.pop();
+            if (index == navigationShell.currentIndex) return;
+
+            await WidgetsBinding.instance.endOfFrame;
+            if (!context.mounted) return;
+          }
+
           navigationShell.goBranch(
             index,
-            initialLocation: index == navigationShell.currentIndex,
+            initialLocation: index == selectedIndex,
           );
         },
       ),
