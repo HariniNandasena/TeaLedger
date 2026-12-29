@@ -6,13 +6,16 @@ import 'package:material_ui/material_ui.dart';
 import '../../settlement/tea_price/tea_price_controller.dart';
 import '../../settlement/tea_price/tea_price_model.dart';
 
-final dashboardCurrentTeaPriceProvider = FutureProvider.autoDispose<TeaPrice?>((
-  ref,
-) async {
-  final repository = ref.watch(teaPriceRepositoryProvider);
+final dashboardCurrentTeaPriceProvider = FutureProvider.autoDispose<TeaPrice?>(
+  (ref) async {
+    final repository = ref.watch(teaPriceRepositoryProvider);
 
-  return repository.getCurrentPrice();
-});
+    return repository.getCurrentPrice();
+  },
+  // Show the error and the Retry button straight away. Riverpod would
+  // otherwise keep retrying behind the loading indicator.
+  retry: (retryCount, error) => null,
+);
 
 class DashboardTeaPriceCard extends ConsumerWidget {
   const DashboardTeaPriceCard({super.key});
@@ -71,6 +74,9 @@ class DashboardTeaPriceCard extends ConsumerWidget {
 
               Expanded(
                 child: priceState.when(
+                  // Show the loading indicator again after pressing Retry.
+                  skipLoadingOnRefresh: !priceState.hasError,
+
                   loading: () => const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
