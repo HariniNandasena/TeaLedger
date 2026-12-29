@@ -33,6 +33,7 @@ import '../features/farmer/settlements/farmer_settlements_screen.dart';
 import '../features/collector/collections/record_collection_screen.dart';
 import '../features/collector/sync/sync_status_screen.dart';
 import '../features/collector/finance/collector_finance_screen.dart';
+import '../features/collector/settlement/tea_price/monthly_tea_price_screen.dart';
 
 import '../features/collector/collection_requests/collection_request_model.dart';
 
@@ -244,6 +245,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             navigationShell: navigationShell,
             isRecordCollection:
                 state.uri.path == '/collector/record-collection',
+            isMonthlyTeaPrice:
+                state.uri.path == '/collector/settlement/tea-price',
           );
         },
         branches: [
@@ -323,6 +326,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: '/collector/settlement',
                 builder: (context, state) =>
                     const DashboardSectionPlaceholder(title: 'Settlements'),
+                routes: [
+                  GoRoute(
+                    path: 'tea-price',
+                    name: 'collector-monthly-tea-price',
+                    builder: (context, state) => const MonthlyTeaPriceScreen(),
+                  ),
+                ],
               ),
             ],
           ),

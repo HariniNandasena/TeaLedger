@@ -235,11 +235,16 @@ class CollectorShellScaffold extends ConsumerWidget {
     super.key,
     required this.navigationShell,
     this.isRecordCollection = false,
+    this.isMonthlyTeaPrice = false,
   });
 
   final StatefulNavigationShell navigationShell;
 
   final bool isRecordCollection;
+  final bool isMonthlyTeaPrice;
+
+  // Position of the Settlement tab in CollectorDashboardScreen.navItems.
+  static const _settlementIndex = 3;
 
   static const navy = Color(0xFF193358);
 
@@ -273,6 +278,12 @@ class CollectorShellScaffold extends ConsumerWidget {
 
     final fullName = auth.user?.fullName ?? 'Collector';
 
+    // Monthly Tea Price belongs to Settlement, even when it is opened from
+    // the Today dashboard.
+    final selectedIndex = isMonthlyTeaPrice
+        ? _settlementIndex
+        : navigationShell.currentIndex;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
 
@@ -282,7 +293,19 @@ class CollectorShellScaffold extends ConsumerWidget {
         child: Column(
           children: [
             if (isRecordCollection)
-              _buildRecordCollectionHeader(context, fullName)
+              _buildPageHeader(
+                context,
+                fullName,
+                title: 'Record Collection',
+                fallbackRoute: '/collector',
+              )
+            else if (isMonthlyTeaPrice)
+              _buildPageHeader(
+                context,
+                fullName,
+                title: 'Monthly Tea Price',
+                fallbackRoute: '/collector/settlement',
+              )
             else
               DashboardHeader(
                 roleLabel: 'COLLECTOR PORTAL',
@@ -311,7 +334,7 @@ class CollectorShellScaffold extends ConsumerWidget {
       bottomNavigationBar: DashboardBottomNav(
         items: CollectorDashboardScreen.navItems,
 
-        selectedIndex: navigationShell.currentIndex,
+        selectedIndex: selectedIndex,
 
         activeColor: navy,
 
@@ -321,17 +344,31 @@ class CollectorShellScaffold extends ConsumerWidget {
 
         itemRadius: 12,
 
-        onTap: (index) {
+        onTap: (index) async {
+          if (selectedIndex != navigationShell.currentIndex) {
+            // Close the pushed page first so the origin tab does not keep it.
+            context.pop();
+            if (index == navigationShell.currentIndex) return;
+
+            await WidgetsBinding.instance.endOfFrame;
+            if (!context.mounted) return;
+          }
+
           navigationShell.goBranch(
             index,
-            initialLocation: index == navigationShell.currentIndex,
+            initialLocation: index == selectedIndex,
           );
         },
       ),
     );
   }
 
-  Widget _buildRecordCollectionHeader(BuildContext context, String fullName) {
+  Widget _buildPageHeader(
+    BuildContext context,
+    String fullName, {
+    required String title,
+    required String fallbackRoute,
+  }) {
     return Container(
       height: 60,
 
@@ -352,7 +389,7 @@ class CollectorShellScaffold extends ConsumerWidget {
               if (context.canPop()) {
                 context.pop();
               } else {
-                context.go('/collector');
+                context.go(fallbackRoute);
               }
             },
 
@@ -365,7 +402,7 @@ class CollectorShellScaffold extends ConsumerWidget {
 
           Expanded(
             child: Text(
-              AppStrings.of(context, 'Record Collection'),
+              AppStrings.of(context, title),
 
               style: const TextStyle(
                 color: navy,
