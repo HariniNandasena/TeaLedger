@@ -235,11 +235,13 @@ class CollectorShellScaffold extends ConsumerWidget {
     super.key,
     required this.navigationShell,
     this.isRecordCollection = false,
+    this.isMonthlyTeaPrice = false,
   });
 
   final StatefulNavigationShell navigationShell;
 
   final bool isRecordCollection;
+  final bool isMonthlyTeaPrice;
 
   static const navy = Color(0xFF193358);
 
@@ -287,6 +289,13 @@ class CollectorShellScaffold extends ConsumerWidget {
                 fullName,
                 title: 'Record Collection',
                 fallbackRoute: '/collector',
+              )
+            else if (isMonthlyTeaPrice)
+              _buildPageHeader(
+                context,
+                fullName,
+                title: 'Monthly Tea Price',
+                fallbackRoute: '/collector/settlement',
               )
             else
               DashboardHeader(
