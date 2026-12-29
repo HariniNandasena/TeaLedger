@@ -10,6 +10,7 @@ import '../../../shared/widgets/dashboard_bottom_nav.dart';
 import '../collection_requests/collection_request_model.dart';
 
 import 'collector_today_provider.dart';
+import 'widgets/dashboard_tea_price_card.dart';
 
 class CollectorDashboardScreen extends ConsumerStatefulWidget {
   const CollectorDashboardScreen({super.key});
@@ -180,6 +181,10 @@ class _CollectorDashboardScreenState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _buildSummary(data),
+
+        const SizedBox(height: 14),
+
+        const DashboardTeaPriceCard(),
 
         const SizedBox(height: 14),
 

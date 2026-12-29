@@ -7,6 +7,7 @@ import 'package:tea_ledger_mobile/features/farmer/dashboard/farmer_dashboard_mod
 import 'package:tea_ledger_mobile/features/farmer/dashboard/farmer_dashboard_screen.dart';
 import 'package:tea_ledger_mobile/features/collector/dashboard/collector_dashboard_screen.dart';
 import 'package:tea_ledger_mobile/features/collector/dashboard/collector_today_provider.dart';
+import 'package:tea_ledger_mobile/features/collector/dashboard/widgets/dashboard_tea_price_card.dart';
 import 'package:tea_ledger_mobile/shared/widgets/dashboard_bottom_nav.dart';
 
 void main() {
@@ -73,6 +74,7 @@ void main() {
             collectorTodayProvider.overrideWith(
               (ref) async => const CollectorTodayData(requests: []),
             ),
+            dashboardCurrentTeaPriceProvider.overrideWith((ref) async => null),
           ],
           child: MaterialApp(
             localizationsDelegates: [GlobalMaterialLocalizations.delegate],
@@ -87,6 +89,7 @@ void main() {
       expect(find.text('Pending'), findsWidgets);
       expect(find.text('Collected'), findsWidgets);
       expect(find.text('Not collected'), findsWidgets);
+      expect(find.text('No price set'), findsOneWidget);
     });
 
     testWidgets('displays collector bottom navigation', (tester) async {
