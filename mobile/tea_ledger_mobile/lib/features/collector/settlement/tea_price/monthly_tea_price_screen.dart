@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../dashboard/widgets/dashboard_tea_price_card.dart';
+
 import 'tea_price_controller.dart';
 
 class MonthlyTeaPriceScreen extends ConsumerStatefulWidget {
@@ -279,6 +281,8 @@ class _MonthlyTeaPriceScreenState extends ConsumerState<MonthlyTeaPriceScreen> {
     if (!mounted) return;
 
     if (saved) {
+      ref.invalidate(dashboardCurrentTeaPriceProvider);
+
       if (!controller.requiresRefresh) {
         _populatePrice();
       }
