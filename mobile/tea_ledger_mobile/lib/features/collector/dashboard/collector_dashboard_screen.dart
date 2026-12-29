@@ -79,6 +79,7 @@ class _CollectorDashboardScreenState
   Future<void> _refresh() async {
     try {
       ref.invalidate(collectorTodayProvider);
+      ref.invalidate(dashboardCurrentTeaPriceProvider);
       await ref.read(collectorTodayProvider.future);
     } catch (_) {
       // The provider displays the error state.
